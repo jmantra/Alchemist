@@ -1,0 +1,15 @@
+[package]
+name = "lg-alchemy-ui"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Alchemist's window and the controls it's drawn with"
+
+[dependencies]
+egui = "0.37"
+lg-dsp = { path = "../lg-dsp" }
+lg-fx = { path = "../lg-fx" }
+lg-synth = { path = "../lg-synth" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif"] }
+# the system's file dialogs, on a thread of their own (dialogs.rs)
+rfd = "0.17.2"

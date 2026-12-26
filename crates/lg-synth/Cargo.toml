@@ -1,0 +1,17 @@
+[package]
+name = "lg-synth"
+version = "0.1.13-alpha"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Alchemist's engine, factory presets and sample import (a part of Echoes Pro Studio's lg-synth)"
+
+[dependencies]
+lg-dsp = { path = "../lg-dsp" }
+lg-fx = { path = "../lg-fx" }
+lg-audio = { path = "../lg-audio" }
+rustysynth = "1"
+memmap2 = "0.9"
+# the plug-in's saved samples (alchemy_state)
+flate2 = "1"
+# FLAC decoding for imported samples (pure Rust)
+symphonia = { version = "0.5", default-features = false, features = ["flac"] }

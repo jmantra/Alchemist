@@ -1,0 +1,10 @@
+[package]
+name = "lg-audio"
+version = "0.1.13-alpha"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Audio files for Alchemist's imports: WAV, AIFF and CAF, transients, tempo and time stretch (a part of Echoes Pro Studio's lg-audio)"
+
+[dependencies]
+# AAC-LC and Apple Lossless in CAF files (pure Rust, MPL-2.0)
+symphonia = { version = "0.5", default-features = false, features = ["aac", "alac"] }

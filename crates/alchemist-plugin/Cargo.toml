@@ -1,0 +1,33 @@
+[package]
+name = "alchemist-plugin"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Alchemist, a four-source synthesizer, as a VST3 and CLAP plug-in and an app of its own"
+
+[lib]
+name = "alchemist"
+crate-type = ["cdylib", "lib"]
+
+[[bin]]
+name = "alchemist"
+path = "src/main.rs"
+doc = false
+
+[dependencies]
+lg-dsp = { path = "../lg-dsp" }
+lg-synth = { path = "../lg-synth" }
+lg-alchemy-ui = { path = "../lg-alchemy-ui" }
+egui = "0.37"
+# the plug-in formats (ISC); exact versions, and used in this crate only
+nice-plug = { version = "=0.4.2", features = ["standalone"] }
+nice-plug-egui = "=0.6.0"
+# the queues between the window and the audio thread
+rtrb = "0.4"
+# the app's MIDI keyboards (the crate Echoes Pro Studio uses too)
+midir = "0.11"
+# the saved sound inside the state's JSON
+base64 = "0.23"
+
+[dev-dependencies]
+lg-host = { path = "../lg-host" }
